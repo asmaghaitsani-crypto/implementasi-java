@@ -1,0 +1,157 @@
+import java.util.*;
+
+enum OrderStatus {
+    PENDING,
+    PROCESSED,
+    CANCELED
+}
+
+class Order {
+    private String orderId;
+    private String customerName;
+    private String itemName;
+    private OrderStatus status;
+
+    public Order(String orderId, String customerName, String itemName) {
+        this.orderId = orderId;
+        this.customerName = customerName;
+        this.itemName = itemName;
+        this.status = OrderStatus.PENDING;
+    }
+
+    public String getOrderId() {
+        return orderId;
+    }
+
+    public OrderStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Order ID: " + orderId +
+                ", Customer: " + customerName +
+                ", Item: " + itemName +
+                ", Status: " + status;
+    }
+}
+
+class OrderManager {
+    private Queue<Order> orderQueue;
+    private Deque<Order> recentOrders;
+    private Map<String, Order> orderIndex;
+    private List<Order> allOrders;
+
+    public OrderManager() {
+        orderQueue = new ArrayDeque<>();
+        recentOrders = new ArrayDeque<>();
+        orderIndex = new HashMap<>();
+        allOrders = new ArrayList<>();
+    }
+
+    public void addOrder(Order order) {
+        if (orderIndex.containsKey(order.getOrderId())) {
+            System.out.println("Order gagal ditambahkan. ID sudah ada: " + order.getOrderId());
+            return;
+        }
+
+        orderQueue.offer(order);
+        recentOrders.push(order);
+        orderIndex.put(order.getOrderId(), order);
+        allOrders.add(order);
+
+        System.out.println("Order ditambahkan: " + order);
+    }
+
+    public void processOrder() {
+        while (!orderQueue.isEmpty()) {
+            Order order = orderQueue.poll();
+
+            if (order.getStatus() == OrderStatus.CANCELED) {
+                System.out.println("Order dilewati karena sudah dibatalkan: " + order.getOrderId());
+                continue;
+            }
+
+            if (order.getStatus() == OrderStatus.PENDING) {
+                order.setStatus(OrderStatus.PROCESSED);
+                System.out.println("Order diproses: " + order);
+                return;
+            }
+        }
+
+        System.out.println("Tidak ada order pending untuk diproses.");
+    }
+
+    public void cancelLastOrder() {
+        while (!recentOrders.isEmpty()) {
+            Order order = recentOrders.pop();
+
+            if (order.getStatus() == OrderStatus.PENDING) {
+                order.setStatus(OrderStatus.CANCELED);
+                System.out.println("Order terakhir dibatalkan: " + order);
+                return;
+            }
+        }
+
+        System.out.println("Tidak ada order pending yang bisa dibatalkan.");
+    }
+
+    public Order searchOrder(String orderId) {
+        Order order = orderIndex.get(orderId);
+
+        if (order != null) {
+            System.out.println("Order ditemukan: " + order);
+        } else {
+            System.out.println("Order tidak ditemukan dengan ID: " + orderId);
+        }
+
+        return order;
+    }
+
+    public void showAllOrders() {
+        System.out.println("\nDaftar semua order:");
+        for (Order order : allOrders) {
+            System.out.println(order);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        OrderManager manager = new OrderManager();
+
+        manager.addOrder(new Order("O001", "Andi", "Laptop"));
+        manager.addOrder(new Order("O002", "Budi", "Mouse"));
+        manager.addOrder(new Order("O003", "Citra", "Keyboard"));
+        manager.addOrder(new Order("O004", "Dewi", "Monitor"));
+        manager.addOrder(new Order("O005", "Eka", "Headset"));
+        manager.addOrder(new Order("O006", "Fajar", "Printer"));
+        manager.addOrder(new Order("O007", "Gita", "Tablet"));
+        manager.addOrder(new Order("O008", "Hadi", "Smartphone"));
+
+        System.out.println("\nMemproses dua order pertama:");
+        manager.processOrder();
+        manager.processOrder();
+
+        System.out.println("\nMembatalkan order terakhir yang belum diproses:");
+        manager.cancelLastOrder();
+
+        System.out.println("\nMencari order O003:");
+        manager.searchOrder("O003");
+
+        manager.showAllOrders();
+
+        System.out.println("\nMemproses sisa order:");
+        manager.processOrder();
+        manager.processOrder();
+        manager.processOrder();
+        manager.processOrder();
+        manager.processOrder();
+        manager.processOrder();
+        manager.processOrder();
+    }
+}
