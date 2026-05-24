@@ -1,0 +1,38 @@
+Order ditambahkan: Order ID: O001, Customer: Andi, Item: Laptop, Status: PENDING
+Order ditambahkan: Order ID: O002, Customer: Budi, Item: Mouse, Status: PENDING
+Order ditambahkan: Order ID: O003, Customer: Citra, Item: Keyboard, Status: PENDING
+Order ditambahkan: Order ID: O004, Customer: Dewi, Item: Monitor, Status: PENDING
+Order ditambahkan: Order ID: O005, Customer: Eka, Item: Headset, Status: PENDING
+Order ditambahkan: Order ID: O006, Customer: Fajar, Item: Printer, Status: PENDING
+Order ditambahkan: Order ID: O007, Customer: Gita, Item: Tablet, Status: PENDING
+Order ditambahkan: Order ID: O008, Customer: Hadi, Item: Smartphone, Status: PENDING
+
+Memproses dua order pertama:
+Order diproses: Order ID: O001, Customer: Andi, Item: Laptop, Status: PROCESSED
+Order diproses: Order ID: O002, Customer: Budi, Item: Mouse, Status: PROCESSED
+
+Membatalkan order terakhir yang belum diproses:
+Order terakhir dibatalkan: Order ID: O008, Customer: Hadi, Item: Smartphone, Status: CANCELED
+
+Mencari order O003:
+Order ditemukan: Order ID: O003, Customer: Citra, Item: Keyboard, Status: PENDING
+
+Daftar semua order:
+Order ID: O001, Customer: Andi, Item: Laptop, Status: PROCESSED
+Order ID: O002, Customer: Budi, Item: Mouse, Status: PROCESSED
+Order ID: O003, Customer: Citra, Item: Keyboard, Status: PENDING
+Order ID: O004, Customer: Dewi, Item: Monitor, Status: PENDING
+Order ID: O005, Customer: Eka, Item: Headset, Status: PENDING
+Order ID: O006, Customer: Fajar, Item: Printer, Status: PENDING
+Order ID: O007, Customer: Gita, Item: Tablet, Status: PENDING
+Order ID: O008, Customer: Hadi, Item: Smartphone, Status: CANCELED
+
+Memproses sisa order:
+Order diproses: Order ID: O003, Customer: Citra, Item: Keyboard, Status: PROCESSED
+Order diproses: Order ID: O004, Customer: Dewi, Item: Monitor, Status: PROCESSED
+Order diproses: Order ID: O005, Customer: Eka, Item: Headset, Status: PROCESSED
+Order diproses: Order ID: O006, Customer: Fajar, Item: Printer, Status: PROCESSED
+Order diproses: Order ID: O007, Customer: Gita, Item: Tablet, Status: PROCESSED
+Order dilewati karena sudah dibatalkan: O008
+Tidak ada order pending untuk diproses.
+Tidak ada order pending untuk diproses.
